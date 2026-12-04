@@ -1,0 +1,8 @@
+Descripción del proceso llevado, no necesariamente ligado a los commits hechos.
+
+Estructura del proyecto y Modelo:
+1. Se creó proyecto con JavaFX como generator, Maven como build system, y Java con el JDK 21 como lenguaje.
+2. Se borró "module-info" que venía por defecto debido a que no era necesario para el contexto del proyecto.
+3. Se creó el "archivo proceso.txt" para documentar algunas decisiones de cara a los colaboradores.
+4. Se renombraron archivos. Se crearon las carpetas controller, dao, database y model para una mejor estructuración del proyecto. Se movió a "MultitiendasController" a controller.
+5.
