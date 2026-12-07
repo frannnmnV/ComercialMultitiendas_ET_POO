@@ -6,16 +6,21 @@ import java.util.List;
 public class RetiroEnTienda extends Pedido implements Notificable{
 
     //region ATRIBUTOS
+    private String sucursal;
+    private String codigoRetiro;
+    private int plazoRetiro;//endregion
+
+    //region CONSTANTES
     public static final List<String> SUCURSALES = List.of(
             "Santiago", "Maipú", "Viña", "La Serena", "Concepción");
 
-    private String sucursal;
-    private int codigoRetiro;
-    private int plazoRetiro;//endregion
+    private static final int CODIGO_RETIRO_LIM = 9;
+
+    private static final String PREFIJO = "RT-";//endregion
 
 
     //region CONSTRUCT
-    public RetiroEnTienda(Cliente cliente, int codigoPedido, String estado, LocalDate fechaPago, double montoCompra, int codigoRetiro, int plazoRetiro, String sucursal) {
+    public RetiroEnTienda(Cliente cliente, int codigoPedido, String estado, LocalDate fechaPago, double montoCompra, String codigoRetiro, int plazoRetiro, String sucursal) {
         super(cliente, codigoPedido, estado, fechaPago, montoCompra);
         setCodigoRetiro(codigoRetiro);
         setPlazoRetiro(plazoRetiro);
@@ -24,17 +29,21 @@ public class RetiroEnTienda extends Pedido implements Notificable{
 
 
     //region GET&SET
-    public int getCodigoRetiro() {
+    public String getCodigoRetiro() {
         return codigoRetiro;
     }
 
-    public void setCodigoRetiro(int codigoRetiro) {
-        if((codigoRetiro < 0) || (codigoRetiro > 999999999)){
-            throw new IllegalArgumentException("El codigo de retiro solo puede estar entre 000000000 y 999999999");
-        }this.codigoRetiro = codigoRetiro;
+    public void setCodigoRetiro(String codigoRetiro){
+        if (codigoRetiro == null || codigoRetiro.isBlank()){
+            throw new IllegalArgumentException("El código del pedido debe tener exactamente 9 dígitos numéricos.");
+        }
+        if(!codigoRetiro.matches("\\d{9}")){
+            throw new IllegalArgumentException("El código del pedido debe tener exactamente 9 dígitos numéricos.");
+        }
+        this.codigoRetiro = validarLargo(codigoRetiro, CODIGO_RETIRO_LIM, CODIGO_RETIRO_LIM);
     }
 
-    public int getPlazoRetiro() {
+    public int getPlazoRetiro(){
         return plazoRetiro;
     }
 
@@ -59,6 +68,11 @@ public class RetiroEnTienda extends Pedido implements Notificable{
 
     //region METODOS
     @Override
+    public String getPrefijo() {
+        return PREFIJO;
+    }
+
+    @Override
     public String generarMensajeSMS() {
         return "Tu pedido está en estado " + getEstado()
                 + ". Retira en " + getSucursal() + " con el codigo " + getCodigoRetiro()
@@ -72,5 +86,15 @@ public class RetiroEnTienda extends Pedido implements Notificable{
                 + "retira tu pedido en la sucursal " + getSucursal() + " con el código de retiro "
                 + getCodigoRetiro() + ". Tienes " + getPlazoRetiro() + " días para hacerlo.\n\n"
                 + "Comercial Multitiendas Sur";
+    }
+
+    @Override
+    public String obtenerDescripcionEstado() {
+        return switch (getEstado()) {
+            case ESTADO_PAGADO -> "El pedido se encentra pagado y pronto empezará a prepararse.";
+            case ESTADO_EN_PREPARACION -> "El pedido se empezó a preparar para disponerse en el area de pickup.";
+            case ESTADO_LISTO -> "El pedido está listo para ser recogido en la sucursal " + getSucursal();
+            default -> "El cliente retiró el pedido en la sucursal " + getSucursal() + "sin problemas.";
+        };
     }//endregion
 }

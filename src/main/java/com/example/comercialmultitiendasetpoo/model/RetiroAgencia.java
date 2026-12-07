@@ -6,13 +6,19 @@ import java.util.List;
 public class RetiroAgencia extends Pedido implements Enviable, Notificable {
 
     //region ATRIBUTOS
-    public static final List<String> AGENCIAS = List.of(
-            "Starken", "Chilexpress");
-
     private String agencia;
     private String sucursal;
     private double pesoKg;
     private int plazoRetiro;//endregion
+
+    //region CONSTANTES
+    public static final List<String> AGENCIAS = List.of(
+            "Starken", "Chilexpress");
+
+    private static final String PREFIJO = "AG-";
+
+    public static final int SUCURSAL_MIN = 5;
+    public static final int SUCURSAL_MAX = 100;//endregion
 
 
     //region CONSTRUCT
@@ -63,13 +69,16 @@ public class RetiroAgencia extends Pedido implements Enviable, Notificable {
     }
 
     public void setSucursal(String sucursal) {
-        if (sucursal == null || sucursal.isBlank()){
-            throw new IllegalArgumentException("Este campo no puede ser nulo o vacío.");
-        }this.sucursal = sucursal;
+        this.sucursal = validarLargo(sucursal, SUCURSAL_MIN, SUCURSAL_MAX);
     }//endregion
 
 
     //region METODOS
+    @Override
+    public String getPrefijo() {
+        return PREFIJO;
+    }
+
     @Override
     public double calcularCostoEnvio() {
         if (pesoKg > 5){
@@ -94,5 +103,14 @@ public class RetiroAgencia extends Pedido implements Enviable, Notificable {
                 + "Retira en " + getAgencia() + " en la sucursal " + getSucursal() +
                 ". Tienes " + getPlazoRetiro() + " días para hacerlo.\n\n"
                 + "Comercial Multitiendas Sur";
+    }
+    @Override
+    public String obtenerDescripcionEstado() {
+        return switch (getEstado()) {
+            case ESTADO_PAGADO -> "El pedido se encentra pagado y pronto empezará a prepararse.";
+            case ESTADO_EN_PREPARACION -> "El pedido se empezó a preparar para entregarse a " + getAgencia();
+            case ESTADO_LISTO -> "El pedido se ha dispuesto a manos de " + getAgencia()+ "y espera a ser llevado a la sucursal " + getSucursal();
+            default -> "El cliente retiró el pedido en la sucursal " + getSucursal() + "sin problemas.";
+        };
     }//endregion
 }

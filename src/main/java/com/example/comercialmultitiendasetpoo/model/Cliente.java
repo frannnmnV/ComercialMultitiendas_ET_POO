@@ -6,30 +6,33 @@ import java.util.List;
 public class Cliente {
 
     //region ATRIBUTOS
-    public static final List<String> VERIFICADORES = List.of(
-            "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "K");
-
     private int rut;
     private String rutdv;
     private String primerNombre;
     private String segundoNombre;
     private String primerApellido;
-    private String segundoAPellido;
+    private String segundoApellido;
     private int fono;
     private String email;
 
-    private ArrayList<Pedido> pedidos = new ArrayList<>();//endregion
+    private final List<Pedido> listaPedidos = new ArrayList<>();//endregion
+
+
+    //region CONSTANTES
+    public static final int NOMBREAPELLIDO_MIN = 3;
+    public static final int NOMBREAPELLIDO_MAX = 80;
+    //endregion
 
 
     //region CONSTRUCT
-    public Cliente(String email, int fono, String primerApellido, String primerNombre, int rut, String rutdv, String segundoAPellido, String segundoNombre) {
+    public Cliente(String email, int fono, String primerApellido, String primerNombre, int rut, String rutdv, String segundoApellido, String segundoNombre) {
         setEmail(email);
         setFono(fono);
         setPrimerApellido(primerApellido);
         setPrimerNombre(primerNombre);
         setRut(rut);
         setRutdv(rutdv);
-        setSegundoAPellido(segundoAPellido);
+        setSegundoApellido(segundoApellido);
         setSegundoNombre(segundoNombre);
     }//endregion
 
@@ -40,9 +43,10 @@ public class Cliente {
     }
 
     public void setEmail(String email) {
-        if (email == null || email.isBlank()){
-            throw new IllegalArgumentException("Este campo no puede ser nulo o vacío.");
-        }this.email = email;
+        if (email == null || !email.trim().matches("^[A-Za-z0-9]+(?:[._+-][A-Za-z0-9]+)*" +
+                "@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z]{2,}$")) {
+            throw new IllegalArgumentException("El formato del correo electrónico no es válido.");
+        }this.email = email.trim().toLowerCase();
     }
 
     public int getFono() {
@@ -61,19 +65,15 @@ public class Cliente {
     }
 
     public void setPrimerApellido(String primerApellido) {
-        if (primerApellido == null || primerApellido.isBlank()){
-            throw new IllegalArgumentException("Este campo no puede ser nulo o vacío.");
-        }this.primerApellido = primerApellido;
+        this.primerApellido = Pedido.validarLargo(primerApellido, NOMBREAPELLIDO_MIN, NOMBREAPELLIDO_MAX);
     }
 
-    public String getPrimerNombre() {
+        public String getPrimerNombre() {
         return primerNombre;
     }
 
     public void setPrimerNombre(String primerNombre) {
-        if (primerNombre == null || primerNombre.isBlank()){
-            throw new IllegalArgumentException("Este campo no puede ser nulo o vacío.");
-        }this.primerNombre = primerNombre;
+        this.primerNombre = Pedido.validarLargo(primerNombre, NOMBREAPELLIDO_MIN, NOMBREAPELLIDO_MAX);
     }
 
     public int getRut() {
@@ -93,17 +93,23 @@ public class Cliente {
     public void setRutdv(String rutdv) {
         if (rutdv == null || rutdv.isBlank()){
             throw new IllegalArgumentException("Este campo no puede ser nulo o vacío.");
-        }if (!VERIFICADORES.contains(rutdv)) {
-            throw new IllegalArgumentException("El caracter ingresado no corresponde a un digito verificador.");
-        }this.rutdv = rutdv;
+        }
+        String dvLimpio = rutdv.trim().toUpperCase();
+        if (!dvLimpio.equals(calcularDv())) {
+            throw new IllegalArgumentException("El dígito verificador no corresponde al RUT ingresado.");
+        }
+        this.rutdv = dvLimpio;
     }
 
-    public String getSegundoAPellido() {
-        return segundoAPellido;
+    public String getSegundoApellido() {
+        return segundoApellido;
     }
 
-    public void setSegundoAPellido(String segundoAPellido) {
-        this.segundoAPellido = segundoAPellido;
+    public void setSegundoApellido(String segundoApellido) {
+        if (segundoApellido == null || segundoApellido.isBlank()){
+            this.segundoApellido = null; return;
+        }
+        this.segundoApellido = Pedido.validarLargo(segundoApellido, NOMBREAPELLIDO_MIN, NOMBREAPELLIDO_MAX);
     }
 
     public String getSegundoNombre() {
@@ -111,11 +117,66 @@ public class Cliente {
     }
 
     public void setSegundoNombre(String segundoNombre) {
-        this.segundoNombre = segundoNombre;
+        if (segundoNombre == null || segundoNombre.isBlank()) {
+            this.segundoNombre = null; return;
+        }
+        this.segundoNombre = Pedido.validarLargo(segundoNombre, NOMBREAPELLIDO_MIN, NOMBREAPELLIDO_MAX);
+    }//endregion
+
+
+    //region METODOS
+    public String obtenerNombreCompleto(){
+        if (getSegundoNombre() == null){
+            if (getSegundoApellido() == null){
+                return getPrimerNombre() + " " + getPrimerApellido();
+            }
+            return getPrimerNombre() + " " + getPrimerApellido() + " " + getSegundoApellido();
+        }
+        if (getSegundoApellido() == null){
+            return getPrimerNombre() + " " + getSegundoNombre() + " " + getPrimerApellido();
+        }
+        return getPrimerNombre() + " " + getSegundoNombre() + " " + getPrimerApellido() + " " + getSegundoApellido();
     }
 
-    public List<Pedido> getPedidos() {
-        return pedidos;
+    public void agregarPedido(Pedido pedido){
+        if ((pedido != null) && (!listaPedidos.contains(pedido))) {
+            listaPedidos.add(pedido);
+        }
+    }
+
+    public void quitarPedido(Pedido pedido){
+        listaPedidos.remove(pedido);
+    }
+
+    public int contarPedidos() {
+        int cantidad_pedidos = 0;
+        for (Pedido pedido : listaPedidos) {
+            if (!pedido.getEstado().equals(Pedido.ESTADO_ENTREGADO)) {
+                cantidad_pedidos = cantidad_pedidos + 1;
+            }
+        }
+        return cantidad_pedidos;
+    }
+
+    public String calcularDv() {
+        int aux = getRut();
+        int suma = 0;
+        int multiplicador = 2;
+
+        while (aux > 0) {
+            int digito = aux % 10;
+            suma += digito * multiplicador;
+            aux /= 10;
+            multiplicador = (multiplicador == 7) ? 2 : multiplicador + 1;
+        }
+        int resto = 11 - (suma % 11);
+        if (resto == 11) {
+            return "0";
+        }
+        if (resto == 10) {
+            return "K";
+        }
+        return String.valueOf(resto);
     }//endregion
 
 }

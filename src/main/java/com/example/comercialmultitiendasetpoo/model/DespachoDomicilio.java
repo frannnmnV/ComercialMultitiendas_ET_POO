@@ -15,6 +15,13 @@ public class DespachoDomicilio extends Pedido implements Enviable{
 
 
     //region CONSTANTES
+    private static final String PREFIJO = "DM-";
+
+    public static final int COMUNA_MIN = 3;
+    public static final int COMUNA_MAX = 40;
+    public static final int DIRECCION_MIN = 5;
+    public static final int DIRECCION_MAX = 100;
+
     public static final List<String> REGIONES = List.of(
             "Arica y Parinacota", "Tarapacá", "Antofagasta", "Atacama", "Coquimbo", "Valparaíso",
             "Metropolitana de Santiago", "Libertador General Bernardo O'Higgins", "Maule", "Ñuble", "Biobío",
@@ -39,9 +46,7 @@ public class DespachoDomicilio extends Pedido implements Enviable{
     }
 
     public void setComuna(String comuna) {
-        if (comuna == null || comuna.isBlank()){
-            throw new IllegalArgumentException("Este campo no puede ser nulo o vacío.");
-        }this.comuna = comuna;
+        this.comuna = validarLargo(comuna, COMUNA_MIN, COMUNA_MAX);
     }
 
     public String getDireccion() {
@@ -49,9 +54,7 @@ public class DespachoDomicilio extends Pedido implements Enviable{
     }
 
     public void setDireccion(String direccion) {
-        if (direccion == null || direccion.isBlank()){
-            throw new IllegalArgumentException("Este campo no puede ser nulo o vacío.");
-        }this.direccion = direccion;
+        this.direccion = validarLargo(direccion, DIRECCION_MIN, DIRECCION_MAX);
     }
 
     public double getPesoKg() {
@@ -88,6 +91,22 @@ public class DespachoDomicilio extends Pedido implements Enviable{
 
 
     //region METODOS
+    @Override
+    public String getPrefijo() {
+        return PREFIJO;
+    }
+
+    @Override
+    public String obtenerDescripcionEstado() {
+        return switch (getEstado()) {
+            case ESTADO_PAGADO -> "El pedido se encentra pagado y pronto empezará a prepararse.";
+            case ESTADO_EN_PREPARACION -> "El pedido se ha empezado a preparar para el posterior envío a " + getDireccion();
+            case ESTADO_LISTO -> "El envío del pedido empezó y espera a entregarse en " + getDireccion();
+            case null, default -> "El envío se entregó al cliente sin problemas.";
+        };
+
+    }
+
     @Override
     public double calcularCostoEnvio() {
         if (pesoKg > 5){
