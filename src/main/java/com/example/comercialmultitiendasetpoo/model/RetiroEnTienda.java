@@ -73,6 +73,14 @@ public class RetiroEnTienda extends Pedido implements Notificable{
     }
 
     @Override
+    protected void copiarDatosEspecificos(Pedido datos) {
+        RetiroEnTienda otro = (RetiroEnTienda) datos;
+        setSucursal(otro.getSucursal());
+        setCodigoRetiro(otro.getCodigoRetiro());
+        setPlazoRetiro(otro.getPlazoRetiro());
+    }
+
+    @Override
     public String generarMensajeSMS() {
         return "Tu pedido está en estado " + getEstado()
                 + ". Retira en " + getSucursal() + " con el codigo " + getCodigoRetiro()

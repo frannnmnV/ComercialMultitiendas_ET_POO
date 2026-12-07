@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefWidth="520.0" spacing="12.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefWidth="520.0" spacing="12.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.comercialmultitiendasetpoo.controller.PedidoFormController">
     <padding>
         <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
     </padding>
@@ -41,7 +41,7 @@
                 <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
                     <children>
                         <ComboBox fx:id="cmbCliente" maxWidth="Infinity" promptText="Seleccione cliente..." HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnNuevoCliente" mnemonicParsing="false" text="+ Nuevo" />
+                        <Button fx:id="btnNuevoCliente" mnemonicParsing="false" onAction="#onNuevoCliente" text="+ Nuevo" />
                     </children>
                 </HBox>
                 <Label text="Código (6 dígitos):" GridPane.rowIndex="2" />
@@ -142,12 +142,12 @@
 
         <Separator />
         <Label fx:id="lblCostoEnvio" style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Costo de envío estimado: $0" />
-        <Label fx:id="lblMensajePedido" textFill="#b91c1c" wrapText="true" />
+        <Label fx:id="lblMensajePedido" maxWidth="Infinity" wrapText="true" />
         <HBox alignment="CENTER_RIGHT" spacing="10.0">
             <children>
                 <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="btnCancelarPedido" text="Cancelar" />
-                <Button fx:id="btnGuardarPedido" style="-fx-font-weight: bold;" text="Guardar Pedido" />
+                <Button fx:id="btnCancelarPedido" cancelButton="true" onAction="#onCancelar" text="Cancelar" />
+                <Button fx:id="btnGuardarPedido" defaultButton="true" onAction="#onGuardar" style="-fx-font-weight: bold;" text="Guardar Pedido" />
             </children>
         </HBox>
     </children>

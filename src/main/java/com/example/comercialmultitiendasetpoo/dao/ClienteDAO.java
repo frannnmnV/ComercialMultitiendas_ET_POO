@@ -9,6 +9,8 @@ public interface ClienteDAO {
 
     List<Cliente> obtenerTodos() throws PersistenciaException;
 
+    Cliente buscarPorRut(int rut) throws PersistenciaException;
+
     void insertar(Cliente cliente) throws PersistenciaException;
 
     void actualizar(Cliente cliente) throws PersistenciaException;
