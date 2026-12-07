@@ -12,7 +12,7 @@ public class RetiroEnTienda extends Pedido implements Notificable{
 
     //region CONSTANTES
     public static final List<String> SUCURSALES = List.of(
-            "Santiago", "Maipú", "Viña", "La Serena", "Concepción");
+            "Santiago", "Maipú", "Viña", "Coquimbo", "Concepción");
 
     private static final int CODIGO_RETIRO_LIM = 9;
 

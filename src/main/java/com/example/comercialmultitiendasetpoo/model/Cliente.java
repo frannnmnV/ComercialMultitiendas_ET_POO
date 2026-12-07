@@ -139,9 +139,10 @@ public class Cliente {
     }
 
     public void agregarPedido(Pedido pedido){
-        if ((pedido != null) && (!listaPedidos.contains(pedido))) {
-            listaPedidos.add(pedido);
+        if (pedido == null || listaPedidos.contains(pedido)) {
+            throw new IllegalArgumentException("No puedes añadir un pedido ya existente o nulo");
         }
+        listaPedidos.add(pedido);
     }
 
     public void quitarPedido(Pedido pedido){
