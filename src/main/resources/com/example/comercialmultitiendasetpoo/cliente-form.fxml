@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="520.0" prefWidth="900.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="520.0" prefWidth="900.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.comercialmultitiendasetpoo.controller.ClienteFormController">
     <top>
         <VBox spacing="5.0" BorderPane.alignment="CENTER">
             <padding>
@@ -44,6 +44,11 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                     </columnResizePolicy>
                 </TableView>
+                <HBox alignment="CENTER_RIGHT">
+                    <children>
+                        <Button fx:id="btnCerrarCliente" cancelButton="true" onAction="#onCerrar" text="Cerrar" />
+                    </children>
+                </HBox>
             </children>
         </VBox>
     </center>
@@ -91,12 +96,12 @@
                         <TextField fx:id="txtEmail" promptText="correo@ejemplo.cl" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                     </children>
                 </GridPane>
-                <Label fx:id="lblMensajeCliente" textFill="#b91c1c" wrapText="true" />
+                <Label fx:id="lblMensajeCliente" maxWidth="Infinity" minHeight="34.0" wrapText="true" />
                 <HBox spacing="10.0">
                     <children>
-                        <Button fx:id="btnGuardarCliente" style="-fx-font-weight: bold;" text="Guardar" />
-                        <Button fx:id="btnEliminarCliente" text="Eliminar" />
-                        <Button fx:id="btnLimpiarCliente" text="Limpiar" />
+                        <Button fx:id="btnGuardarCliente" defaultButton="true" onAction="#onGuardar" style="-fx-font-weight: bold;" text="Guardar" />
+                        <Button fx:id="btnEliminarCliente" onAction="#onEliminar" text="Eliminar" />
+                        <Button fx:id="btnLimpiarCliente" onAction="#onLimpiar" text="Limpiar" />
                     </children>
                 </HBox>
             </children>

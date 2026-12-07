@@ -68,7 +68,7 @@ public class Cliente {
         this.primerApellido = Pedido.validarLargo(primerApellido, NOMBREAPELLIDO_MIN, NOMBREAPELLIDO_MAX);
     }
 
-        public String getPrimerNombre() {
+    public String getPrimerNombre() {
         return primerNombre;
     }
 
@@ -138,6 +138,23 @@ public class Cliente {
         return getPrimerNombre() + " " + getSegundoNombre() + " " + getPrimerApellido() + " " + getSegundoApellido();
     }
 
+    /**
+     * Copia los datos editables de otro cliente sobre este objeto, conservando su lista de pedidos.
+     * El RUT es la clave, por lo que ambos deben tenerlo igual. Los datos de origen ya vienen
+     * validados por su propio constructor, así que los setters no fallan a medio camino.
+     */
+    public void actualizarDatos(Cliente datos) {
+        if (datos == null || datos.getRut() != this.rut) {
+            throw new IllegalArgumentException("Los datos deben corresponder al mismo RUT del cliente.");
+        }
+        setEmail(datos.getEmail());
+        setFono(datos.getFono());
+        setPrimerNombre(datos.getPrimerNombre());
+        setSegundoNombre(datos.getSegundoNombre());
+        setPrimerApellido(datos.getPrimerApellido());
+        setSegundoApellido(datos.getSegundoApellido());
+    }
+
     public void agregarPedido(Pedido pedido){
         if (pedido == null || listaPedidos.contains(pedido)) {
             throw new IllegalArgumentException("No puedes añadir un pedido ya existente o nulo");
@@ -149,6 +166,12 @@ public class Cliente {
         listaPedidos.remove(pedido);
     }
 
+    /** Incluye los pedidos ya entregados; la BD no permite borrar un cliente que aún tenga pedidos. */
+    public boolean tienePedidos() {
+        return !listaPedidos.isEmpty();
+    }
+
+    /** Cuenta solo los pedidos activos (no entregados). */
     public int contarPedidos() {
         int cantidad_pedidos = 0;
         for (Pedido pedido : listaPedidos) {

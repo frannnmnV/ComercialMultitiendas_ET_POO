@@ -80,6 +80,15 @@ public class RetiroAgencia extends Pedido implements Enviable, Notificable {
     }
 
     @Override
+    protected void copiarDatosEspecificos(Pedido datos) {
+        RetiroAgencia otro = (RetiroAgencia) datos;
+        setAgencia(otro.getAgencia());
+        setSucursal(otro.getSucursal());
+        setPlazoRetiro(otro.getPlazoRetiro());
+        setPesoKg(otro.getPesoKg());
+    }
+
+    @Override
     public double calcularCostoEnvio() {
         if (pesoKg > 5){
             return 1990 + 250 * Math.ceil(pesoKg - 5);

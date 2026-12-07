@@ -108,6 +108,16 @@ public class DespachoDomicilio extends Pedido implements Enviable{
     }
 
     @Override
+    protected void copiarDatosEspecificos(Pedido datos) {
+        DespachoDomicilio otro = (DespachoDomicilio) datos;
+        setRegion(otro.getRegion());
+        setComuna(otro.getComuna());
+        setDireccion(otro.getDireccion());
+        setPesoKg(otro.getPesoKg());
+        setVolumenM3(otro.getVolumenM3());
+    }
+
+    @Override
     public double calcularCostoEnvio() {
         if (pesoKg > 5){
             return 5000 + (450 * Math.ceil(pesoKg - 5));

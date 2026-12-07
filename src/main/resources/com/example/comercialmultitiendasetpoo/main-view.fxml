@@ -30,7 +30,7 @@
                         <ComboBox fx:id="cmbFiltroTipo" prefWidth="160.0" promptText="Todos los tipos" />
                         <Label text="Estado:" />
                         <ComboBox fx:id="cmbFiltroEstado" prefWidth="150.0" promptText="Todos los estados" />
-                        <Button fx:id="btnLimpiarFiltros" mnemonicParsing="false" text="Limpiar" />
+                        <Button fx:id="btnLimpiarFiltros" mnemonicParsing="false" onAction="#onLimpiarFiltros" text="Limpiar" />
                     </children>
                 </HBox>
             </children>
@@ -78,19 +78,19 @@
             <children>
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
-                        <Button fx:id="btnNuevo" mnemonicParsing="false" style="-fx-font-weight: bold;" text="Nuevo Pedido" />
-                        <Button fx:id="btnEditar" mnemonicParsing="false" text="Editar" />
-                        <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" text="Avanzar Estado" />
-                        <Button fx:id="btnNotificar" mnemonicParsing="false" text="Notificar" />
-                        <Button fx:id="btnEliminar" mnemonicParsing="false" text="Eliminar" />
+                        <Button fx:id="btnNuevo" mnemonicParsing="false" onAction="#onNuevo" style="-fx-font-weight: bold;" text="Nuevo Pedido" />
+                        <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditar" text="Editar" />
+                        <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" onAction="#onAvanzarEstado" text="Avanzar Estado" />
+                        <Button fx:id="btnNotificar" mnemonicParsing="false" onAction="#onNotificar" text="Notificar" />
+                        <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" text="Eliminar" />
                         <Region HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnClientes" mnemonicParsing="false" text="Gestionar Clientes" />
+                        <Button fx:id="btnClientes" mnemonicParsing="false" onAction="#onClientes" text="Gestionar Clientes" />
                     </children>
                 </HBox>
                 <Separator />
                 <HBox alignment="CENTER_LEFT" spacing="15.0">
                     <children>
-                        <Label fx:id="lblMensaje" maxWidth="Infinity" text="Listo." HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34.0" text="Listo." wrapText="true" HBox.hgrow="ALWAYS" />
                         <Label fx:id="lblCapacidadTienda" style="-fx-font-weight: bold;" text="Tienda: 0/200" />
                         <Label fx:id="lblCapacidadDespacho" style="-fx-font-weight: bold;" text="Despacho: 0/300" />
                         <Label fx:id="lblCapacidadAgencia" style="-fx-font-weight: bold;" text="Agencia: 0/500" />

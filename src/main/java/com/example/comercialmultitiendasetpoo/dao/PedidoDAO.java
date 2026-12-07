@@ -9,6 +9,8 @@ public interface PedidoDAO {
 
     List<Pedido> obtenerTodos() throws PersistenciaException;
 
+    Pedido buscarPorCodigo(String prefijo, int codigoPedido) throws PersistenciaException;
+
     void insertar(Pedido pedido) throws PersistenciaException;
 
     void actualizar(Pedido pedido) throws PersistenciaException;

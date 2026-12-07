@@ -98,6 +98,23 @@ public abstract class Pedido {
 
 
     //region METODOS
+    /**
+     * Copia los datos editables de otro pedido del mismo tipo y código sobre este objeto.
+     * El cliente no se toca aquí: lo reasigna el repositorio para mantener las listas de los clientes.
+     */
+    public void actualizarDatos(Pedido datos) {
+        if (datos == null || datos.getClass() != getClass() || datos.getCodigoPedido() != codigoPedido) {
+            throw new IllegalArgumentException("Los datos deben corresponder al mismo tipo y código de pedido.");
+        }
+        setFechaPago(datos.getFechaPago());
+        setMontoCompra(datos.getMontoCompra());
+        setEstado(datos.getEstado());
+        copiarDatosEspecificos(datos);
+    }
+
+    /** Cada tipo copia sus propios campos; {@code datos} siempre es de la misma clase que this. */
+    protected abstract void copiarDatosEspecificos(Pedido datos);
+
     public boolean avanzarEstado() {
         int indice = ESTADOS.indexOf(estado);
         if (indice == -1 || indice == ESTADOS.size() - 1) {
