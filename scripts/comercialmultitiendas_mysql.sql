@@ -5,7 +5,7 @@ CREATE DATABASE IF NOT EXISTS multitiendas_sur
 
 USE multitiendas_sur;
 
-CREATE USER IF NOT EXISTS 'multitiendas_app'@'localhost' IDENTIFIED BY 'cambiar_esta_clave';
+CREATE USER IF NOT EXISTS 'multitiendas_app'@'localhost' IDENTIFIED BY '88665522';
 GRANT SELECT, INSERT, UPDATE, DELETE ON multitiendas_sur.* TO 'multitiendas_app'@'localhost';
 FLUSH PRIVILEGES;
 
